@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmonia — 自动和声工作站</title>
+  <link rel="icon" type="image/png" href="../assets/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Frutiger Aero Top Studio Header: Brand + Now Playing | Transport | Output -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+              <path d="M5 17V7M10 19V5M15 16V8M20 14V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="brand-name">HARMONIA</span>
+        </div>
+
+        <div class="standalone-nav">
+          <a href="../index.html#music" class="home-back-link">← Homepage</a>
+          <div class="theme-pill-group" role="group" aria-label="Theme">
+            <button type="button" id="harmoniaThemeDark" class="theme-mini-btn active">Dark</button>
+            <button type="button" id="harmoniaThemeLight" class="theme-mini-btn">Glass</button>
+          </div>
+        </div>
+
+        <!-- Always-Visible Current Song / Now Playing Display -->
+        <div id="nowPlayingPill" class="now-playing-pill" title="当前加载的旋律与和声状态">
+          <div class="np-eq" id="npEq" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="np-info">
+            <div class="np-top-line">
+              <span id="npStatusBadge" class="np-status">就绪</span>
+              <strong id="npTrackTitle" class="np-title">周杰伦 · 晴天</strong>
+            </div>
+            <div id="npTrackMeta" class="np-meta">副歌高潮 · 16 小节 · G 大调 · 现代流行</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Transport Capsule -->
+      <div class="transport-capsule">
+        <button id="btnPlay" class="t-btn t-play" title="播放 / 暂停 (空格键)">
+          <span class="icon-play">▶</span>
+          <span id="btnPlayLabel">播放</span>
+        </button>
+        <button id="btnStop" class="t-btn t-icon" title="停止并回到起点">■</button>
+        <button id="btnLoop" class="t-btn t-toggle active" title="循环播放">↻</button>
+
+        <span class="v-sep"></span>
+
+        <label class="t-metric" title="播放速度 (BPM)">
+          <span class="micro-lbl">BPM</span>
+          <input id="bpmRange" type="range" min="50" max="180" value="70" />
+          <span id="bpmValue" class="mono-num">70</span>
+        </label>
+
+        <span class="v-sep"></span>
+
+        <select id="timeSigSelect" class="t-select" title="拍号">
+          <option value="4">4/4</option>
+          <option value="3">3/4</option>
+        </select>
+        <select id="barsSelect" class="t-select" title="工作区小节数">
+          <option value="4">4 小节</option>
+          <option value="8">8 小节</option>
+          <option value="16" selected>16 小节</option>
+          <option value="32">32 小节</option>
+          <option value="64">64 小节</option>
+        </select>
+      </div>
+
+      <!-- Dedicated OUTPUT Zone (Export only) -->
+      <div class="output-capsule" aria-label="成品输出区">
+        <span class="zone-badge output-badge">OUTPUT · 导出</span>
+        <button id="btnExportMidi" class="out-btn" title="导出标准 4 声部多轨 MIDI 文件">
+          ↓ MIDI
+        </button>
+        <button id="btnExportWav" class="out-btn out-btn-gold" title="离线渲染高质量 44.1kHz WAV 音频">
+          ↓ WAV 音频
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <div class="studio-grid">
+      <!-- Left/Center Stage -->
+      <main class="stage">
+        <!-- Dedicated INPUT Hub (All Melody Input Methods Unified & Separated from Output) -->
+        <section class="input-hub" aria-label="旋律输入中心">
+          <div class="input-hub-bar">
+            <div class="input-hub-left">
+              <span class="zone-badge input-badge">INPUT · 旋律输入</span>
+              <div class="input-tabs" role="tablist">
+                <button class="in-tab active" data-input="library">华语流行曲库 (30)</button>
+                <button class="in-tab in-tab-hum" data-input="hum">● 人声哼唱转 MIDI</button>
+                <button class="in-tab" data-input="jianpu">简谱 / 音名</button>
+                <button class="in-tab" data-input="midi">导入本地 MIDI</button>
+                <button class="in-tab" data-input="keyboard">虚拟琴键录入</button>
+              </div>
+            </div>
+
+            <div class="input-hub-right">
+              <div class="view-switch" role="tablist" aria-label="谱面展示形式">
+                <button class="vs-btn active" data-view="pianoroll">钢琴卷帘</button>
+                <button class="vs-btn" data-view="notation">五线谱</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Panel A: Real Chinese Pop MIDI Library (30 songs from /midi/) -->
+          <div class="input-panel" id="panel-library">
+            <div class="library-controls-row">
+              <input id="librarySearchInput" type="text" class="studio-input search-input" placeholder="筛选歌名 / 歌手（如 周杰伦、林俊杰、大鱼…）" />
+              <select id="presetSelect" class="studio-select preset-select" title="选择中文流行 MIDI 曲目"></select>
+              <div class="section-pills" id="sectionPills" title="切换当前曲目的段落">
+                <button class="sec-pill active" data-sec="chorus">副歌高潮</button>
+                <button class="sec-pill" data-sec="verse">主歌片段</button>
+                <button class="sec-pill" data-sec="full">完整全曲</button>
+              </div>
+              <button id="btnRandomMelody" class="ghost-btn">随机生成</button>
+            </div>
+            <div id="libraryQuickChips" class="quick-chips"></div>
+          </div>
+
+          <!-- Input Panel B: Human Humming-to-MIDI Studio -->
+          <div class="input-panel hidden" id="panel-hum">
+            <div class="hum-studio">
+              <div class="hum-controls-col">
+                <div class="hum-actions">
+                  <button id="btnHumRecord" class="hum-rec-btn">
+                    <span class="hum-rec-dot"></span>
+                    <span id="btnHumRecordLabel">开始麦克风哼唱</span>
+                  </button>
+                  <button id="btnHumUpload" class="ghost-btn">上传哼唱音频 (.wav/.mp3/.m4a)</button>
+                  <input id="humFileInput" type="file" accept="audio/*" hidden />
+                  <button id="btnHumPlayRaw" class="ghost-btn hidden" title="回放刚才录制的原始哼唱">试听原声</button>
+                  <button id="btnHumRetranscribe" class="ghost-btn hidden" title="用最新量化设置重新转换">重新转 MIDI</button>
+                </div>
+
+                <div class="hum-options">
+                  <label class="hum-opt">
+                    <input id="humMetronome" type="checkbox" checked />
+                    <span>录音节拍提示</span>
+                  </label>
+                  <label class="hum-opt">
+                    <input id="humOctaveCenter" type="checkbox" checked />
+                    <span>男声低八度自动抬升</span>
+                  </label>
+                  <label class="hum-opt">
+                    <input id="humScaleSnap" type="checkbox" checked />
+                    <span>微跑调音阶吸附</span>
+                  </label>
+                  <label class="hum-opt">
+                    <span>量化</span>
+                    <select id="humGridSelect" class="mini-select">
+                      <option value="0.5" selected>1/8 拍</option>
+                      <option value="0.25">1/16 拍</option>
+                      <option value="1">1/4 拍</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="hum-monitor-col">
+                <div class="hum-readout">
+                  <div class="hum-pitch-box">
+                    <span class="micro-lbl">实时音高</span>
+                    <strong id="humPitchNote" class="hum-pitch-val">—</strong>
+                    <span id="humPitchCents" class="hum-cents">0 ¢</span>
+                  </div>
+                  <div class="hum-status-text" id="humStatusText">
+                    点击「开始麦克风哼唱」或上传清唱/哼唱录音，YIN 算法将自动校准音准并转为旋律 MIDI 配和声
+                  </div>
+                </div>
+                <canvas id="humMonitorCanvas" class="hum-monitor-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Panel C: Jianpu / Note Name Text Input -->
+          <div class="input-panel hidden" id="panel-jianpu">
+            <div class="input-inline-row">
+              <input id="melodyTextInput" type="text" class="studio-input" placeholder="简谱如：3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 3. 2_ 2 -   或音名：C5:1 D5:1 E5:2" />
+              <button id="btnApplyTextMelody" class="gold-btn">解析并配和声</button>
+            </div>
+            <div class="input-syntax-hint">
+              简谱语法：<code>1-7</code> 音级 · <code>'</code> 高八度 · <code>,</code> 低八度 · <code>_</code> 八分音符 · <code>.</code> 附点 · <code>-</code> 延音 · <code>0</code> 休止
+            </div>
+          </div>
+
+          <!-- Input Panel D: Import Local MIDI File -->
+          <div class="input-panel hidden" id="panel-midi">
+            <div class="midi-drop-zone" id="midiDropZone">
+              <button id="btnImportMidi" class="gold-btn">选择本地 .mid 文件</button>
+              <input id="midiFileInput" type="file" accept=".mid,.midi" hidden />
+              <span class="subtle-note">自动识别 MELODY / 最高音旋律轨、去掉静音前奏、定位副歌高潮并生成完整和声（所有内置 30 首流行 MIDI 均存放在 <code>midi/</code> 文件夹中）</span>
+            </div>
+          </div>
+
+          <!-- Input Panel E: Virtual Piano & Step Recorder -->
+          <div class="input-panel hidden" id="panel-keyboard">
+            <div class="kbd-bar-top">
+              <div class="kbd-bar-left">
+                <label class="step-pill">
+                  <input id="stepRecordToggle" type="checkbox" checked />
+                  <span class="step-dot"></span>
+                  <span>步进录入到主旋律</span>
+                </label>
+                <select id="stepDurSelect" class="mini-select">
+                  <option value="0.5">八分音符 (0.5拍)</option>
+                  <option value="1" selected>四分音符 (1拍)</option>
+                  <option value="2">二分音符 (2拍)</option>
+                </select>
+                <button id="btnResetCursor" class="ghost-btn btn-xs">游标归零</button>
+              </div>
+              <span class="subtle-note">电脑键盘可直接弹奏：<code>Z–M</code> 低八度 · <code>Q–I</code> 高八度</span>
+            </div>
+            <div id="virtualPiano" class="virtual-piano" aria-label="交互式虚拟钢琴键盘"></div>
+          </div>
+        </section>
+
+        <!-- DECK 01 (TOP): MELODY TRACK -->
+        <section class="deck-card deck-melody">
+          <div class="deck-header">
+            <div class="deck-title-group">
+              <span class="deck-num">01</span>
+              <h2 class="deck-title">主旋律轨 · MELODY</h2>
+              <span class="voice-chip chip-s">Soprano</span>
+              <span id="melodyMetaTag" class="meta-pill">96 音符 · G 大调</span>
+            </div>
+            <div class="deck-tools">
+              <label class="tool-inline">
+                <span class="micro-lbl">网格</span>
+                <select id="snapSelect" class="mini-select">
+                  <option value="0.5" selected>1/8 拍</option>
+                  <option value="1">1/4 拍</option>
+                  <option value="0.25">1/16 拍</option>
+                </select>
+              </label>
+              <button id="btnUndo" class="ghost-btn btn-xs" title="撤销 (Cmd/Ctrl+Z)">撤销</button>
+              <button id="btnClearMelody" class="ghost-btn btn-xs danger-text" title="清空主旋律">清空</button>
+            </div>
+          </div>
+
+          <div id="melodyRollWrap" class="roll-viewport melody-viewport">
+            <canvas id="melodyKeysCanvas" class="keys-canvas"></canvas>
+            <div id="melodyRollScroll" class="roll-scroll">
+              <canvas id="melodyRollCanvas" class="roll-canvas"></canvas>
+            </div>
+          </div>
+
+          <div id="melodyStaffWrap" class="staff-wrap hidden">
+            <div id="melodyStaffContainer"></div>
+          </div>
+        </section>
+
+        <!-- BRIDGE: CHORD PROGRESSION STRIP -->
+        <section class="chord-bridge">
+          <div class="bridge-head">
+            <div class="bridge-left">
+              <span class="micro-lbl">CHORD PROGRESSION · 和弦进行</span>
+              <span class="bridge-tip">点击和弦可试听并替换 Top 6 备选（长乐曲可横向滑动）</span>
+            </div>
+            <div class="bridge-right">
+              <span id="lockedCountBadge" class="lock-pill hidden">已锁定 0 槽</span>
+              <button id="btnUnlockAll" class="link-btn hidden">解除全部锁定</button>
+              <button id="btnHarmonize" class="subtle-gold-btn" title="按当前参数重新计算全局最优和声">✦ 重算和声</button>
+            </div>
+          </div>
+          <div id="chordTrack" class="chord-track"></div>
+        </section>
+
+        <!-- DECK 02 (BOTTOM): HARMONIZATION TRACK -->
+        <section class="deck-card deck-harmony">
+          <div class="deck-header">
+            <div class="deck-title-group">
+              <span class="deck-num deck-num-gold">02</span>
+              <h2 class="deck-title">和声编配轨 · HARMONIZATION</h2>
+              <span class="voice-chip chip-a">A 女中音</span>
+              <span class="voice-chip chip-t">T 男高音</span>
+              <span class="voice-chip chip-b">B 低音</span>
+            </div>
+            <div class="deck-tools">
+              <div id="harmonySourceSwitch" class="source-switch hidden" title="一键实时对比：算法自动生成的和声 vs 原版 MIDI 文件自带伴奏">
+                <button class="src-btn active" data-src="generated">✦ 算法生成</button>
+                <button class="src-btn" data-src="original">♪ 原版 MIDI</button>
+              </div>
+              <label class="tool-inline">
+                <input id="showVoiceLinesToggle" type="checkbox" checked />
+                <span class="micro-lbl">声部连线</span>
+              </label>
+              <span id="harmonyStyleBadge" class="meta-pill meta-pill-gold">现代流行 · 流行钢琴</span>
+            </div>
+          </div>
+
+          <div id="harmonyRollWrap" class="roll-viewport harmony-viewport">
+            <canvas id="harmonyKeysCanvas" class="keys-canvas"></canvas>
+            <div id="harmonyRollScroll" class="roll-scroll">
+              <canvas id="harmonyRollCanvas" class="roll-canvas"></canvas>
+            </div>
+          </div>
+
+          <div id="harmonyStaffWrap" class="staff-wrap hidden">
+            <div id="harmonyStaffContainer"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Matte Studio Inspector -->
+      <aside class="inspector">
+        <div class="insp-card">
+          <div class="insp-head">
+            <h3>和声引擎</h3>
+            <label class="switch-inline" title="根据旋律自动检测主调与大小调式">
+              <input id="autoKeyToggle" type="checkbox" />
+              <span>自动定调</span>
+            </label>
+          </div>
+
+          <div class="two-col mb-8">
+            <select id="keyRootSelect" class="studio-select" aria-label="调性主音">
+              <option value="0">C</option>
+              <option value="1">C# / Db</option>
+              <option value="2">D</option>
+              <option value="3">Eb / D#</option>
+              <option value="4">E</option>
+              <option value="5">F</option>
+              <option value="6">F# / Gb</option>
+              <option value="7">G</option>
+              <option value="8">Ab / G#</option>
+              <option value="9">A</option>
+              <option value="10">Bb / A#</option>
+              <option value="11">B</option>
+            </select>
+            <select id="keyModeSelect" class="studio-select" aria-label="大小调式">
+              <option value="major">大调 Major</option>
+              <option value="minor">小调 Minor</option>
+            </select>
+          </div>
+          <div id="keyDetectBadge" class="detect-line">检测建议 · G 大调 (95%)</div>
+
+          <div class="micro-lbl mt-12 mb-6">和声风格（播放中可无缝实时切换）</div>
+          <div class="style-grid" id="styleGrid">
+            <button class="style-card" data-style="classical">
+              <span class="sc-title">古典四部</span>
+              <span class="sc-sub">巴赫圣咏 · SATB</span>
+            </button>
+            <button class="style-card active" data-style="pop">
+              <span class="sc-title">现代流行</span>
+              <span class="sc-sub">add9 · 转位进行</span>
+            </button>
+            <button class="style-card" data-style="jazz">
+              <span class="sc-title">爵士色彩</span>
+              <span class="sc-sub">ii-V-I · 延伸和弦</span>
+            </button>
+            <button class="style-card" data-style="folk">
+              <span class="sc-title">民族五声</span>
+              <span class="sc-sub">宫商角徵羽 · 挂留</span>
+            </button>
+          </div>
+
+          <div class="param-grid mt-12">
+            <label class="param-field">
+              <span class="micro-lbl">和声节奏</span>
+              <select id="rhythmSelect" class="studio-select">
+                <option value="adaptive" selected>智能自适应</option>
+                <option value="half">每半小节</option>
+                <option value="bar">每小节</option>
+                <option value="beat">每拍 (圣咏)</option>
+              </select>
+            </label>
+            <label class="param-field">
+              <span class="micro-lbl">和声丰富度</span>
+              <select id="complexitySelect" class="studio-select">
+                <option value="simple">基础三和弦</option>
+                <option value="medium" selected>标准进阶</option>
+                <option value="rich">丰富扩展</option>
+              </select>
+            </label>
+            <label class="param-field">
+              <span class="micro-lbl">伴奏织体</span>
+              <select id="textureSelect" class="studio-select">
+                <option value="satb">SATB 四部圣咏</option>
+                <option value="block">柱式和弦</option>
+                <option value="arpeggio">分解琶音</option>
+                <option value="pop_piano" selected>流行抒情钢琴</option>
+                <option value="jazz_comp">爵士摇摆伴奏</option>
+              </select>
+            </label>
+            <label class="param-field">
+              <span class="micro-lbl">合成音色</span>
+              <select id="instrumentSelect" class="studio-select">
+                <option value="piano" selected>原声钢琴</option>
+                <option value="epiano">电钢 Rhodes</option>
+                <option value="choir">弦乐 / 合唱</option>
+                <option value="pluck">清脆拨弦</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="insp-card">
+          <div class="insp-head">
+            <h3>声部混音</h3>
+          </div>
+          <div class="mixer-list">
+            <div class="mix-row">
+              <button class="mute-btn" data-ch="melody" title="静音主旋律">M</button>
+              <span class="mix-name"><i class="vdot vdot-s"></i>主旋律</span>
+              <input type="range" class="mix-slider" data-ch="melody" min="0" max="100" value="90" />
+              <span class="mix-val" id="pct-melody">90</span>
+            </div>
+            <div class="mix-row">
+              <button class="mute-btn" data-ch="harmony" title="静音和声内声部">M</button>
+              <span class="mix-name"><i class="vdot vdot-a"></i>和声内声部</span>
+              <input type="range" class="mix-slider" data-ch="harmony" min="0" max="100" value="72" />
+              <span class="mix-val" id="pct-harmony">72</span>
+            </div>
+            <div class="mix-row">
+              <button class="mute-btn" data-ch="bass" title="静音低音">M</button>
+              <span class="mix-name"><i class="vdot vdot-b"></i>低音声部</span>
+              <input type="range" class="mix-slider" data-ch="bass" min="0" max="100" value="80" />
+              <span class="mix-val" id="pct-bass">80</span>
+            </div>
+            <div class="mix-row">
+              <button class="mute-btn muted" data-ch="metronome" title="开关节拍器">M</button>
+              <span class="mix-name"><i class="vdot vdot-m"></i>节拍器</span>
+              <input type="range" class="mix-slider" data-ch="metronome" min="0" max="100" value="35" />
+              <span class="mix-val" id="pct-metronome">35</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-card">
+          <div class="insp-head">
+            <h3>声部质量诊断</h3>
+            <span id="cadenceBadge" class="cadence-tag">正格终止</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-item">
+              <span class="micro-lbl">平稳度</span>
+              <strong id="metricSmoothness" class="kpi-val">92%</strong>
+            </div>
+            <div class="kpi-item">
+              <span class="micro-lbl">外声部反向</span>
+              <strong id="metricContrary" class="kpi-val">50%</strong>
+            </div>
+            <div class="kpi-item">
+              <span class="micro-lbl">平行五/八度</span>
+              <strong id="metricParallels" class="kpi-val ok">0 处</strong>
+            </div>
+          </div>
+
+          <div class="func-strip">
+            <div class="func-meta">
+              <span class="micro-lbl">功能占比</span>
+              <span id="funcSummaryText" class="func-nums">T 40% · S 30% · D 30%</span>
+            </div>
+            <div class="func-bar">
+              <div id="funcBarT" class="fb-t" style="width:40%"></div>
+              <div id="funcBarS" class="fb-s" style="width:30%"></div>
+              <div id="funcBarD" class="fb-d" style="width:30%"></div>
+            </div>
+          </div>
+
+          <div id="analysisNotes" class="diag-note ok">
+            ✓ 未检测到平行五度或平行八度，声部连接平稳。
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Alternative Chord Picker Popover -->
+  <div id="chordPopover" class="chord-popover hidden" role="dialog" aria-label="备选和弦替换">
+    <div class="pop-head">
+      <div>
+        <strong id="popoverTitle">备选和弦</strong>
+        <div id="popoverSub" class="pop-sub"></div>
+      </div>
+      <button id="btnClosePopover" class="pop-close" aria-label="关闭">✕</button>
+    </div>
+    <div id="popoverList" class="pop-list"></div>
+    <div class="pop-foot">
+      <button id="btnPopoverUnlock" class="ghost-btn btn-xs">解除锁定</button>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Classic scripts for 100% file:// and http:// compatibility -->
+  <script src="js/theory.js"></script>
+  <script src="js/harmonizer.js"></script>
+  <script src="js/hum2midi.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/notation.js"></script>
+  <script src="midi/library-bundle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+/* Gallery (Frutiger Aero View) */
 .gallery-articles h2 {
   margin-bottom: 5px;
 }
@@ -23,42 +24,688 @@
   transition-duration: 0.3s;
 }
 
-.chat-ad-div img {
-  width: 100%;
+/* Text Accents & Bio */
+.accent-text {
+  color: #6df585;
+  font-weight: 500;
 }
 
-.chatroom-ad-link {
-  transition-duration: 0.3s;
+.accent-aqua {
+  color: #7ee8ff;
+  font-weight: 500;
 }
-.chatroom-ad-link:hover {
-  filter: brightness(90%);
-  transition-duration: 0.3s;
+
+.bio-article p:first-child {
+  margin-top: 6px;
+}
+
+.contact-note {
+  margin-top: 12px !important;
+  padding: 8px 11px;
+  background: linear-gradient(
+    90deg,
+    rgba(60, 218, 86, 0.12) 0%,
+    rgba(68, 198, 232, 0.08) 100%
+  );
+  border-left: 3px solid #4be368;
+  border-radius: 0px 5px 5px 0px;
+  font-size: 14px;
+  color: #dcebe0;
+  transition: background 0.25s, color 0.25s;
+}
+
+.email-inline {
+  color: #7ee8ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  cursor: url("../assets/cursors/link.cur"), pointer;
+  border-bottom: 1px dashed rgba(126, 232, 255, 0.55);
+  padding-bottom: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.email-inline:hover {
+  color: #b4f3ff;
+  border-bottom-color: #b4f3ff;
+}
+
+/* Inline Frutiger Aero Banner Cards */
+.aero-figure-card {
+  background: rgba(18, 22, 22, 0.85);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.aero-figure-link {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none !important;
+}
+
+.aero-figure-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.aero-figure-link:hover img {
+  transform: scale(1.015);
+  filter: brightness(105%);
+}
+
+/* Section Containers */
+.content-section {
+  scroll-margin-top: 8px;
 }
 
 .sources-container ul {
-  margin: 10px 0px 0px 40px;
+  margin: 10px 0px 0px 22px;
+  padding: 0px;
   list-style: disc;
 }
 
 .sources-container li {
-  margin: 5px 0px;
+  margin: 6px 0px;
+  line-height: 1.58;
 }
 
-.sources-container a {
-  font-size: 1.08em;
+/* Structured Timeline Lists (Education, Internship, Awards) */
+.timeline-list {
+  list-style: none !important;
+  margin: 10px 0px 0px 0px !important;
+  padding: 0px !important;
 }
 
-/* IE10+ CSS styles */
-@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
-  .gallery-images-containers > * {
-    margin: 0px 5px 15px 5px;
-  }
+.timeline-item {
+  padding: 8px 10px;
+  margin: 6px 0px !important;
+  background: rgba(16, 20, 20, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(93, 233, 81, 0.55);
+  border-radius: 5px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.timeline-item:hover {
+  background: rgba(22, 30, 28, 0.72);
+  border-left-color: #6df585;
+}
+
+.timeline-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.date-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #84e8ff;
+  background: rgba(18, 130, 175, 0.22);
+  border: 1px solid rgba(105, 218, 255, 0.35);
+  border-radius: 3px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  letter-spacing: 0.2px;
+}
+
+.timeline-role {
+  color: #ffffff;
+  font-size: 14.8px;
+  font-weight: 600;
+}
+
+.timeline-org {
+  color: #c7ddd0;
+  font-size: 14.2px;
+}
+
+.timeline-desc {
+  margin: 5px 0px 0px 0px !important;
+  font-size: 13.8px;
+  line-height: 1.56;
+  color: #cad6d0;
+}
+
+.timeline-sub-list {
+  list-style: disc !important;
+  margin: 5px 0px 0px 20px !important;
+  padding: 0px !important;
+}
+
+.timeline-sub-list li {
+  margin: 3px 0px !important;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: #cad6d0;
+}
+
+/* Compact Award Rows */
+.award-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 10px;
+  margin: 5px 0px !important;
+  background: rgba(16, 20, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 4px;
+  font-size: 14.2px;
+  line-height: 1.5;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.award-title {
+  color: #f2faf5;
+  font-weight: 500;
+}
+
+.award-issuer {
+  color: #a9bdb2;
+  font-size: 13.4px;
+}
+
+/* Publications Section */
+.pub-group {
+  margin-top: 14px;
+}
+
+.pub-group:first-of-type {
+  margin-top: 10px;
+}
+
+.pub-group-title {
+  background: linear-gradient(
+    90deg,
+    rgba(60, 218, 86, 0.18) 0%,
+    rgba(42, 160, 200, 0.1) 65%,
+    rgba(0, 0, 0, 0) 100%
+  ) !important;
+  border: none !important;
+  border-left: 3px solid #55ec70 !important;
+  border-radius: 0px 4px 4px 0px !important;
+  box-shadow: none !important;
+  justify-content: flex-start !important;
+  padding: 5px 10px !important;
+  margin: 0px 0px 8px 0px !important;
+  color: #88ff9c !important;
+  font-size: 14.8px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+.pub-list {
+  list-style: none !important;
+  margin: 0px !important;
+  padding: 0px !important;
+}
+
+.pub-item {
+  padding: 8px 10px;
+  margin: 6px 0px !important;
+  background: rgba(16, 20, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  font-size: 14.1px;
+  line-height: 1.58;
+  color: #d6e2dc;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pub-item:hover {
+  background: rgba(22, 30, 30, 0.75);
+  border-color: rgba(105, 218, 255, 0.26);
+}
+
+.paper-title {
+  color: #f4fbff;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.paper-venue-full {
+  color: #aabbb3;
+  font-size: 13.4px;
+}
+
+.me-author {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(93, 242, 120, 0.75);
+  text-underline-offset: 2px;
+}
+
+/* Glossy High-Contrast Badges */
+.badge {
+  display: inline-block;
+  font-size: 11.6px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: 1px;
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+.badge-venue {
+  color: #8cecff;
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 155, 205, 0.34),
+    rgba(14, 95, 135, 0.34)
+  );
+  border: 1px solid rgba(112, 224, 255, 0.48);
+}
+
+a.badge-link {
+  color: #9df2ff !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(38, 178, 220, 0.38),
+    rgba(15, 108, 148, 0.38)
+  );
+  border: 1px solid rgba(128, 232, 255, 0.58);
+  text-decoration: none !important;
+  transition: filter 0.15s, border-color 0.15s;
+}
+
+a.badge-link:hover {
+  filter: brightness(120%);
+  border-color: #c2f7ff;
+}
+
+.badge-ccf-a {
+  color: #ffd588;
+  background: linear-gradient(
+    to bottom,
+    rgba(220, 130, 30, 0.32),
+    rgba(155, 78, 15, 0.32)
+  );
+  border: 1px solid rgba(255, 198, 105, 0.5);
+  margin-left: 4px;
+  margin-right: 0px;
+}
+
+.badge-ccf-b {
+  color: #dfc4ff;
+  background: linear-gradient(
+    to bottom,
+    rgba(155, 90, 210, 0.32),
+    rgba(95, 48, 145, 0.32)
+  );
+  border: 1px solid rgba(208, 165, 255, 0.48);
+  margin-left: 4px;
+  margin-right: 0px;
+}
+
+/* ============================================================
+   LIGHT THEME — Content Cards, Typography & Badges
+   ============================================================ */
+body.theme-light .accent-text {
+  color: #097c2f;
+  font-weight: 600;
+}
+
+body.theme-light .accent-aqua {
+  color: #006a99;
+  font-weight: 600;
+}
+
+body.theme-light .contact-note {
+  background: linear-gradient(
+    90deg,
+    rgba(35, 195, 90, 0.16) 0%,
+    rgba(35, 180, 235, 0.14) 100%
+  );
+  border-left-color: #129c3e;
+  color: #123342;
+}
+
+body.theme-light .email-inline {
+  color: #006494;
+  border-bottom-color: rgba(0, 100, 148, 0.55);
+}
+
+body.theme-light .email-inline:hover {
+  color: #00466b;
+  border-bottom-color: #00466b;
+}
+
+body.theme-light .aero-figure-card {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body.theme-light .timeline-item {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(175, 220, 240, 0.72);
+  border-left: 3px solid #16a346;
+}
+
+body.theme-light .timeline-item:hover {
+  background: rgba(255, 255, 255, 0.86);
+  border-left-color: #0d8536;
+}
+
+body.theme-light .date-tag {
+  color: #005880;
+  background: rgba(0, 152, 218, 0.14);
+  border-color: rgba(0, 145, 210, 0.36);
+}
+
+body.theme-light .timeline-role {
+  color: #0b2938;
+}
+
+body.theme-light .timeline-org {
+  color: #2f5b6e;
+}
+
+body.theme-light .timeline-desc,
+body.theme-light .timeline-sub-list li {
+  color: #284959;
+}
+
+body.theme-light .award-item {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(175, 220, 240, 0.72);
+}
+
+body.theme-light .award-title {
+  color: #0d2c3d;
+}
+
+body.theme-light .award-issuer {
+  color: #466878;
+}
+
+body.theme-light .pub-group-title {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 178, 78, 0.18) 0%,
+    rgba(0, 165, 225, 0.1) 65%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  border-left-color: #139e40 !important;
+  color: #096828 !important;
+  text-shadow: none !important;
+}
+
+body.theme-light .pub-item {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(175, 220, 240, 0.72);
+  color: #234252;
+}
+
+body.theme-light .pub-item:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(65, 178, 224, 0.68);
+}
+
+body.theme-light .paper-title {
+  color: #0b2838;
+}
+
+body.theme-light .paper-venue-full {
+  color: #4a6878;
+}
+
+body.theme-light .me-author {
+  color: #081e2a;
+  text-decoration-color: rgba(14, 148, 56, 0.75);
+}
+
+body.theme-light .badge {
+  text-shadow: none;
+}
+
+body.theme-light .badge-venue {
+  color: #005882;
+  background: linear-gradient(
+    to bottom,
+    rgba(210, 242, 255, 0.9),
+    rgba(182, 230, 250, 0.85)
+  );
+  border-color: rgba(68, 176, 222, 0.58);
+}
+
+body.theme-light a.badge-link {
+  color: #005480 !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(205, 242, 255, 0.95),
+    rgba(170, 226, 250, 0.9)
+  );
+  border-color: rgba(45, 166, 220, 0.65);
+}
+
+body.theme-light a.badge-link:hover {
+  filter: brightness(96%);
+  border-color: #0077b3;
+}
+
+body.theme-light .badge-ccf-a {
+  color: #964400;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 236, 198, 0.95),
+    rgba(252, 218, 158, 0.9)
+  );
+  border-color: rgba(224, 146, 42, 0.58);
+}
+
+body.theme-light .badge-ccf-b {
+  color: #5b2594;
+  background: linear-gradient(
+    to bottom,
+    rgba(238, 224, 255, 0.95),
+    rgba(222, 198, 252, 0.9)
+  );
+  border-color: rgba(154, 96, 216, 0.5);
+}
+
+body.theme-light .gallery-containers img {
+  background: rgba(235, 247, 252, 0.85);
+}
+
+/* Frutiger Aero Feature Cards & Wikipedia Essay Layout */
+.aero-motifs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aero-info-card {
+  padding: 9px 11px;
+  background: rgba(16, 20, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(112, 224, 255, 0.6);
+  border-radius: 5px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.aero-info-card:hover {
+  background: rgba(22, 30, 30, 0.74);
+  border-left-color: #6df585;
+}
+
+.aero-info-card-title {
+  display: block;
+  color: #84e8ff;
+  font-size: 13.8px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.aero-info-card p {
+  margin: 0px !important;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #cfe0d8;
+}
+
+.aero-quote-bar {
+  margin-top: 10px !important;
+  padding: 8px 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(68, 198, 232, 0.14) 0%,
+    rgba(60, 218, 86, 0.1) 100%
+  );
+  border-left: 3px solid #6ad8ff;
+  border-radius: 0px 5px 5px 0px;
+  font-size: 13.8px;
+  color: #daf0f5;
+}
+
+/* Music View & Embedded Harmonia Studio */
+.music-highlights-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 4px 2px 4px;
+}
+
+.music-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 12.2px;
+  font-weight: 600;
+  color: #9df2ff;
+  background: rgba(24, 145, 195, 0.22);
+  border: 1px solid rgba(112, 224, 255, 0.42);
+}
+
+.music-pill-tag.tag-green {
+  color: #88ff9c;
+  background: rgba(45, 180, 72, 0.2);
+  border-color: rgba(105, 240, 128, 0.45);
+}
+
+.harmonia-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.harmonia-toolbar h1 {
+  flex: 1;
+  min-width: 180px;
+}
+
+.harmonia-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to bottom,
+    #5de951 0%,
+    #1d681a 55%,
+    #0d3a15 56%,
+    #1a611d 100%
+  );
+  border: 1px solid rgba(145, 255, 150, 0.5);
+  color: #ffffff !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  cursor: url("../assets/cursors/link.cur"), pointer;
+}
+
+.harmonia-open-btn:hover {
+  filter: brightness(112%);
+}
+
+.harmonia-embed-wrap {
+  width: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.harmonia-iframe {
+  width: 100%;
+  height: 1180px;
+  border: none;
+  display: block;
+  background: transparent;
+}
+
+/* Light Glass Overrides for Frutiger Aero Info Cards & Music View */
+body.theme-light .aero-info-card {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(175, 220, 240, 0.72);
+  border-left: 3px solid #0e8bc4;
+}
+
+body.theme-light .aero-info-card:hover {
+  background: rgba(255, 255, 255, 0.86);
+  border-left-color: #139e40;
+}
+
+body.theme-light .aero-info-card-title {
+  color: #005b87;
+}
+
+body.theme-light .aero-info-card p {
+  color: #244656;
+}
+
+body.theme-light .aero-quote-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 155, 218, 0.14) 0%,
+    rgba(30, 185, 82, 0.12) 100%
+  );
+  border-left-color: #0a82be;
+  color: #123648;
+}
+
+body.theme-light .music-pill-tag {
+  color: #005882;
+  background: rgba(205, 242, 255, 0.88);
+  border-color: rgba(65, 175, 222, 0.55);
+}
+
+body.theme-light .music-pill-tag.tag-green {
+  color: #096c29;
+  background: rgba(210, 248, 220, 0.88);
+  border-color: rgba(55, 185, 92, 0.52);
 }
 
 /* Responsiveness */
 @media (max-width: 641px) {
-  #sources ul {
-    margin: 10px 0px 0px 25px;
+  .aero-motifs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sources-container ul {
+    margin: 10px 0px 0px 18px;
+  }
+
+  .award-item {
+    flex-direction: column;
+    gap: 3px;
   }
 }
 

@@ -1,0 +1,19 @@
+{
+  "name": "Ziliang Zhao",
+  "short_name": "Ziliang Zhao",
+  "icons": [
+    {
+      "src": "favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#6cdc7f",
+  "background_color": "#6cdc7f",
+  "display": "standalone"
+}
